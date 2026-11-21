@@ -13,7 +13,7 @@ public class BrickGenerator : MonoBehaviour
             for (int  z= 0;  z< 3; z++)
             {
                 var newBrick=Instantiate(brick, new Vector3(x, 0.25f  , z*1.5f), Quaternion.identity, transform);
-                newBrick.health = z+1;
+                newBrick.health = z+GameController.level;
             }
         }
     }

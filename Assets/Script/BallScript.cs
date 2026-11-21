@@ -6,6 +6,8 @@ public class BallScript : MonoBehaviour
 {
     int speed=5;
     Rigidbody ballRb;
+    const int DEATH_Z=-6;
+    public GameController controller;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,12 +22,16 @@ public class BallScript : MonoBehaviour
         {
             ballRb.AddForce(0,0,-speed/5);
         }
+        if (transform.position.z < DEATH_Z)
+        {
+            controller.ManageRestart(true);
+        }
     }
     void FixedUpdate()
     {
         ballRb.velocity = ballRb.velocity.normalized *speed;
     }
-    void OllisionEnter(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
