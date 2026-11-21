@@ -1018,6 +1018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   restartText: {fileID: 972674430}
   levelText: {fileID: 1712802317}
+  generator: {fileID: 1546848274}
 --- !u!1 &1546848272
 GameObject:
   m_ObjectHideFlags: 0
