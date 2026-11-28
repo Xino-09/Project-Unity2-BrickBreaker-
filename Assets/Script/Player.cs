@@ -16,20 +16,23 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        var mousePos = Input.mousePosition;
-        mousePos.z= Camera.main.nearClipPlane;
-        var worldMousePos= Camera.main.ScreenToWorldPoint(mousePos);
+        if (Input.GetMouseButton(0))
+        {
+                var mousePos = Input.mousePosition;
+            mousePos.z= Camera.main.nearClipPlane;
+            var worldMousePos= Camera.main.ScreenToWorldPoint(mousePos);
 
-        var rEdgeX = rightWall.transform.position.x - rightWall.transform.localScale.x/2;
-        var lEdgeX = leftWall.transform.position.x + leftWall.transform.localScale.x/2;
+            var rEdgeX = rightWall.transform.position.x - rightWall.transform.localScale.x/2;
+            var lEdgeX = leftWall.transform.position.x + leftWall.transform.localScale.x/2;
 
-        var rBoundaryX= rEdgeX - transform.localScale.x/2;
-        var lBoundaryX= lEdgeX + transform.localScale.x/2;
+            var rBoundaryX= rEdgeX - transform.localScale.x/2;
+            var lBoundaryX= lEdgeX + transform.localScale.x/2;
 
-        var targetX= worldMousePos.x*speed;
-        Debug.Log(targetX);
+            var targetX= worldMousePos.x*speed;
+            Debug.Log(targetX);
 
-        var clampedX = Mathf.Clamp(targetX, lBoundaryX, rBoundaryX);
-        transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
+            var clampedX = Mathf.Clamp(targetX, lBoundaryX, rBoundaryX);
+            transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
+        }
     }
 }
